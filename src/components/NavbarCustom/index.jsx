@@ -64,7 +64,11 @@ export default function NavbarCustom() {
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         />
         <NavbarBrand className="flex items-center">
-          <a href="https://pahlawan140.com" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://pahlawan140.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="https://www.bps.go.id/_next/image?url=%2Fassets%2Flogo-bps.png&w=1080&q=75"
               alt="BPS Logo"
@@ -158,6 +162,23 @@ export default function NavbarCustom() {
                   </div>
                 )}
               </div>
+              <div
+                className="block px-4 py-2 text-sm font-semibold text-porange hover:bg-[#f8f9fa] hover:text-[#F7BA74] rounded-md cursor-pointer relative"
+                onClick={() => handleNestedDropdownClick("Sidokepung")}
+              >
+                Sidokepung
+                {activeNestedDropdown === "Sidokepung" && (
+                  <div className="absolute top-0 z-10 mt-0 border border-gray-300 rounded-lg shadow-lg left-full bg-neutral-50">
+                    <Link
+                      href="/peta-pekerjaan-sidokepung"
+                      className="block px-4 py-2 text-sm font-semibold bg-base text-porange hover:text-[#F7BA74] rounded-md transition-colors duration-300"
+                      // onClick={() => handleMenuClick("/peta-pekerjaan-sidokepung")}
+                    >
+                      Ketenagakerjaan
+                    </Link>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </NavbarItem>
@@ -220,7 +241,11 @@ export default function NavbarCustom() {
               <Link
                 href="#"
                 className="block px-4 py-2 text-porange hover:bg-gray-200"
-                onClick={() => handleMenuClick("/peta-tematik/pemetaan-pemanfaatan-kelengkeng")}
+                onClick={() =>
+                  handleMenuClick(
+                    "/peta-tematik/pemetaan-pemanfaatan-kelengkeng"
+                  )
+                }
               >
                 Simoketawang
               </Link>
@@ -230,6 +255,13 @@ export default function NavbarCustom() {
                 onClick={() => handleMenuClick("/peta-tematik/hortikultura")}
               >
                 Grogol
+              </Link>
+              <Link
+                href="#"
+                className="block px-4 py-2 text-porange hover:bg-gray-200"
+                onClick={() => handleMenuClick("/peta-tematik/sebaran-profesi")}
+              >
+                Sidokepung
               </Link>
             </div>
           )}

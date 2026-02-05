@@ -1,7 +1,9 @@
 import LoginSimoanginangin from "./pages/loginSimoanginangin";
 import LoginSimoKetawang from "./pages/loginSimoketawang";
+import LoginSidokepung from "./pages/loginSidokepung";
 import AdminSimoanginangin from "./pages/adminSimoanginangin";
 import AdminSimoketawang from "./pages/adminSimoketawang";
+import AdminSidokepung from "./pages/adminSidokepung";
 import Beranda from "./pages/beranda";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Buletin from "./pages/buletin";
@@ -11,6 +13,7 @@ import { NextUIProvider } from "@nextui-org/system";
 import PetaUMKMSimonaginagin from "./pages/petaUMKMSimoanginagin";
 import PetaKelengkengSimoketawang from "./pages/petaKelengkengSimoketawang";
 import PetaSayuranGrogol from "./pages/petaSayuranGrogol";
+import PetaPekerjaanSidokepung from "./pages/PetaPekerjaanSidokepung";
 import Admin from "./pages/admin";
 import BuletinAd from "./pages/buletinAdmin";
 import MenuAd from "./pages/menuAdm";
@@ -26,6 +29,7 @@ import ProtectedRouteGrogol from "./hooks/ProtectedRouteGrogol";
 import AdminGrogol from "./pages/adminGrogol";
 import Logout from "./components/Logout";
 import ProtectedRouteDescan from "./hooks/ProtectedRouteDescan";
+import ProtectedRouteSidokepung from "./hooks/ProtectedRouteSidokepung";
 
 function App() {
   const navigate = useNavigate();
@@ -41,6 +45,7 @@ function App() {
         <Route path="/login-simoanginangin" element={<LoginSimoanginangin />} />
         <Route path="/login-simoketawang" element={<LoginSimoKetawang />} />
         <Route path="/login-grogol" element={<LoginGrogol />} />
+        <Route path="/login-sidokepung" element={<LoginSidokepung />} />
         <Route
           path="/admin-simoanginangin"
           element={
@@ -66,6 +71,14 @@ function App() {
           }
         />
         <Route
+          path="/admin-sidokepung"
+          element={
+            <ProtectedRouteSidokepung>
+              <AdminSidokepung />
+            </ProtectedRouteSidokepung>
+          }
+        />
+        <Route
           path="/peta-umkm-simoanginangin"
           element={<PetaUMKMSimonaginagin />}
         />
@@ -74,6 +87,10 @@ function App() {
           element={<PetaKelengkengSimoketawang />}
         />
         <Route path="/peta-sayuran-grogol" element={<PetaSayuranGrogol />} />
+        <Route
+          path="/peta-pekerjaan-sidokepung"
+          element={<PetaPekerjaanSidokepung />}
+        />
         <Route
           path="/admin"
           element={

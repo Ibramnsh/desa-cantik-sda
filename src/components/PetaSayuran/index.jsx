@@ -3,14 +3,21 @@
 /* eslint-disable react/prop-types */
 /* eslint-disable no-unused-vars */
 import React, { useState, useEffect, useRef, memo, useMemo } from "react";
-import { MapContainer, TileLayer, GeoJSON, LayersControl, Marker, Popup} from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  GeoJSON,
+  LayersControl,
+  Marker,
+  Popup,
+} from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L, { divIcon } from "leaflet";
 import { Transition } from "@headlessui/react";
 import api2 from "../../utils/api4.js";
 import { message } from "antd";
 import CountUp from "react-countup";
-import MarkerClusterGroup from 'react-leaflet-cluster';
+import MarkerClusterGroup from "react-leaflet-cluster";
 import { BeatLoader } from "react-spinners";
 
 export default function MapSection() {
@@ -114,11 +121,11 @@ export default function MapSection() {
         })
         .finally(() => setLoading(false));
     }
-  }, [isFetched]);  
+  }, [isFetched]);
 
   // Function to determine style based on feature properties
   const getStyle = (data) => {
-    const density = data.features[0].properties.total_usaha_sayuran|| 0;
+    const density = data.features[0].properties.total_usaha_sayuran || 0;
     return {
       fillColor: getColor(density),
       weight: 2,
@@ -144,8 +151,8 @@ export default function MapSection() {
   };
 
   const markerIcon = divIcon({
-  className: "custom-label",
-  html: `<div style="
+    className: "custom-label",
+    html: `<div style="
              background-color: #68B92E;
              border-radius: 50%;
              width: 1.5rem;
@@ -158,38 +165,26 @@ export default function MapSection() {
              <span class="material-icons" style="color: #FFFFFF; font-size: 1rem;">eco</span>
            </div>`,
   });
-  
-  
 
   let selectedLayer = null; // Track the currently selected layer
 
   const onEachFeature = (feature, layer) => {
-  layer.on({
-    mouseover: (e) => {
-      const layer = e.target;
-      if (layer !== selectedLayer) {
-        layer.setStyle({
-          weight: 4,
-          color: "#fff",
-          dashArray: "",
-          fillOpacity: 0.8,
-        });
-      }
+    layer.on({
+      mouseover: (e) => {
+        const layer = e.target;
+        if (layer !== selectedLayer) {
+          layer.setStyle({
+            weight: 4,
+            color: "#fff",
+            dashArray: "",
+            fillOpacity: 0.8,
+          });
+        }
 
-      const keysLayer = [
-        "RT",
-        "RW",
-        "Dusun",
-        "Jumlah Usaha Sayuran",
-      ];
-      const keysToShow = [
-        "rt",
-        "rw",
-        "dusun",
-        "total_usaha_sayuran",
-      ];
+        const keysLayer = ["RT", "RW", "Dusun", "Jumlah Usaha Sayuran"];
+        const keysToShow = ["rt", "rw", "dusun", "total_usaha_sayuran"];
 
-      const popupContent = `<div>
+        const popupContent = `<div>
         <strong>Informasi RT:</strong><br>
         ${keysToShow
           .map(
@@ -199,56 +194,58 @@ export default function MapSection() {
           .join("<br>")}
       </div>`;
 
-      const popup = layer.bindPopup(popupContent, {
-        autoPan: false,
-      }).openPopup(e.latlng);
+        const popup = layer
+          .bindPopup(popupContent, {
+            autoPan: false,
+          })
+          .openPopup(e.latlng);
 
-      popup.setLatLng(e.latlng);
-    },
+        popup.setLatLng(e.latlng);
+      },
 
-    mouseout: (e) => {
-      const layer = e.target;
-      if (layer !== selectedLayer) {
-        layer.setStyle({
-          weight: 2,
-          color: "white",
-          dashArray: "3",
-          fillOpacity: 0.3,
-        });
-      }
-      layer.closePopup();
-    },
+      mouseout: (e) => {
+        const layer = e.target;
+        if (layer !== selectedLayer) {
+          layer.setStyle({
+            weight: 2,
+            color: "white",
+            dashArray: "3",
+            fillOpacity: 0.3,
+          });
+        }
+        layer.closePopup();
+      },
 
-    click: (e) => {
-      const layer = e.target;
-      
-      // Reset previous selected layer style
-      if (selectedLayer) {
-        selectedLayer.setStyle({
-          weight: 2,
-          color: "white",
-          dashArray: "3",
-          fillOpacity: 0.3,
-        });
-      }
-      
-      // Set the current layer as the selected layer
-      if (selectedLayer === layer) {
-        selectedLayer = null;
-        setSelectedRT("desa");
-      } else {
-        selectedLayer = layer;
-        setSelectedRT(feature.properties.kode);
-        layer.setStyle({
-          weight: 4,
-          color: "#fff",
-          dashArray: "",
-          fillOpacity: 0.8, // Ensure opacity is set to 0.8 when clicked
-        });
-      }
-    },
-  });
-};
+      click: (e) => {
+        const layer = e.target;
+
+        // Reset previous selected layer style
+        if (selectedLayer) {
+          selectedLayer.setStyle({
+            weight: 2,
+            color: "white",
+            dashArray: "3",
+            fillOpacity: 0.3,
+          });
+        }
+
+        // Set the current layer as the selected layer
+        if (selectedLayer === layer) {
+          selectedLayer = null;
+          setSelectedRT("desa");
+        } else {
+          selectedLayer = layer;
+          setSelectedRT(feature.properties.kode);
+          layer.setStyle({
+            weight: 4,
+            color: "#fff",
+            dashArray: "",
+            fillOpacity: 0.8, // Ensure opacity is set to 0.8 when clicked
+          });
+        }
+      },
+    });
+  };
 
   useEffect(() => {
     if (data && data.length > 0) {
@@ -270,32 +267,35 @@ export default function MapSection() {
   function capitalizeWords(input) {
     // Handle array input
     if (Array.isArray(input)) {
-        return input.map((str) => capitalizeSingleString(str)).join(" ");
-    } else if (typeof input === 'string') {
-        // Handle string input
-        return capitalizeSingleString(input);
+      return input.map((str) => capitalizeSingleString(str)).join(" ");
+    } else if (typeof input === "string") {
+      // Handle string input
+      return capitalizeSingleString(input);
     } else {
-        console.error("capitalizeWords expects a string or an array but received:", input);
-        return input; // Or handle the error as needed
+      console.error(
+        "capitalizeWords expects a string or an array but received:",
+        input
+      );
+      return input; // Or handle the error as needed
     }
   }
 
   function capitalizeSingleString(str) {
-      // Special cases mapping
-      const specialCases = {
-          npk: "NPK"
-      };
+    // Special cases mapping
+    const specialCases = {
+      npk: "NPK",
+    };
 
-      // Check for special cases first
-      if (specialCases[str.toLowerCase()]) {
-          return specialCases[str.toLowerCase()];
-      }
+    // Check for special cases first
+    if (specialCases[str.toLowerCase()]) {
+      return specialCases[str.toLowerCase()];
+    }
 
-      // Capitalize normally if not a special case
-      return str
-          .split(/[-_/]/) // Split based on "-", "_", or "/"
-          .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-          .join(" "); // Combine the processed strings with a space
+    // Capitalize normally if not a special case
+    return str
+      .split(/[-_/]/) // Split based on "-", "_", or "/"
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(" "); // Combine the processed strings with a space
   }
 
   function calculateCentroid(multiPolygon) {
@@ -321,8 +321,8 @@ export default function MapSection() {
 
   const tempatUsaha = {
     all: "Semua Produk",
-    dijual_ke_tengkulak : "Sebagian besar dijual ke tengkulak",
-    dijual_sendiri : "Sebagian besar dijual ke sendiri",
+    dijual_ke_tengkulak: "Sebagian besar dijual ke tengkulak",
+    dijual_sendiri: "Sebagian besar dijual ke sendiri",
   };
 
   const jenisPupuk = {
@@ -331,7 +331,7 @@ export default function MapSection() {
     npk: "Pupuk NPK",
     non_organik_lainnya: "Pupuk Non Organik Lainnya",
     organik: "Pupuk Organik",
-    tidak_ada: "Tidak Ada"
+    tidak_ada: "Tidak Ada",
   };
 
   const classifications = {
@@ -348,7 +348,7 @@ export default function MapSection() {
   const handleJenisPupukChange = (event) => {
     setSelectedJenisPupuk(event.target.value);
   };
-  
+
   const handletUsahaChange = (event) => {
     setSelectedtUsaha(event.target.value);
   };
@@ -362,34 +362,38 @@ export default function MapSection() {
   const filtered = useMemo(() => {
     return dataRumahTangga.filter((item) => {
       // Filter by selectedRT
-      const matchRT =
-        selectedRT === "desa" || item.kodeSls === selectedRT;
-  
+      const matchRT = selectedRT === "desa" || item.kodeSls === selectedRT;
+
       // Filter by selectedClassification (matches any tanaman in daftar_tanaman)
       const matchClassification =
         selectedClassification === "all" ||
         item.daftar_tanaman.some(
           (tanaman) => tanaman.nama_tanaman === selectedClassification
         );
-       
-        const matchJenisPupuk = 
+
+      const matchJenisPupuk =
         selectedJenisPupuk === "all" ||
         item.daftar_tanaman.some(
           (tanaman) => tanaman.jenis_pupuk === selectedJenisPupuk
-        );      
-  
+        );
+
       // Filter by selectedtUsaha (matches pemanfaatan_produk)
       const matchUsaha =
         selectedtUsaha === "all" ||
         item.daftar_tanaman.some(
           (tanaman) => tanaman.pemanfaatan_produk === selectedtUsaha
-        );  
-  
+        );
+
       // Return combined result
       return matchRT && matchClassification && matchUsaha && matchJenisPupuk;
     });
-  }, [dataRumahTangga, selectedRT, selectedClassification, selectedtUsaha, selectedJenisPupuk]);
-  
+  }, [
+    dataRumahTangga,
+    selectedRT,
+    selectedClassification,
+    selectedtUsaha,
+    selectedJenisPupuk,
+  ]);
 
   const CustomMarker = memo(
     ({ item }) => (
@@ -397,69 +401,112 @@ export default function MapSection() {
         position={[parseFloat(item.latitude), parseFloat(item.longitude)]}
         icon={markerIcon}
       >
-      <Popup>
-      <div className="z-100000000 w-full">
-        <div className="mb-4">
-          {item.rt_rw_dusun}
-          <br />
-          <strong>Nama Pengusaha:</strong>
-          <br />{item.nama_pengusaha}
-        </div>
+        <Popup>
+          <div className="z-100000000 w-full">
+            <div className="mb-4">
+              {item.rt_rw_dusun}
+              <br />
+              <strong>Nama Pengusaha:</strong>
+              <br />
+              {item.nama_pengusaha}
+            </div>
 
-        <div className="w-full rounded-lg overflow-hidden">
-        <div className="max-h-64 overflow-y-auto overflow-x-auto">
-    <table className="w-full border-collapse">
-      <thead className="bg-[#E6FF94] sticky top-0 z-10">
-        <tr>
-          <th className="border border-[#E6FF94] px-2 py-2 text-left text-gray-600"></th>
-          {item.daftar_tanaman && item.daftar_tanaman.length > 0 &&
-            item.daftar_tanaman.map((tanaman) => (
-              <th key={tanaman._id} className="border border-[#E6FF94] px-4 py-2 text-left text-gray-600">
-                {capitalizeWords(tanaman.nama_tanaman)}
-              </th>
-            ))
-          }
-        </tr>
-      </thead>
-      <tbody>
-        {[
-          { label: "Frekuensi tanam*", field: "frekuensi_tanam" },
-          { label: "Rata-rata luas tanam (m²)", field: "rata2_luas_tanam", isDecimal: true },
-          { label: "Frekuensi panen*", field: "frekuensi_panen" },
-          { label: "Rata-rata luas panen (m²)", field: "rata2_luas_panen", isDecimal: true },
-          { label: "Penyebab luas panen kurang dari luas tanam", field: "penyebab_luas_panen_kurang_dari_luas_tanam", isText: true },
-          { label: "Rata-rata volume produksi (kg)", field: "rata2_volume_produksi" },
-          { label: "Rata-rata nilai produksi (Rp)", field: "rata2_nilai_produksi" },
-          { label: "Jenis Pupuk", field: "jenis_pupuk", isText: true },
-          { label: "Mendapat penyuluhan?", field: "is_penyuluhan", isYesNo: true },
-          { label: "Pemanfaatan produk", field: "pemanfaatan_produk", isText: true }
-        ].map((row, index) => (
-          <tr key={index} className="hover:bg-[#e6ff945e] transition duration-200">
-            <td className="border border-[#E6FF94] px-2 py-2 text-gray-700">{row.label}</td>
-            {item.daftar_tanaman.map((tanaman) => (
-              <td key={tanaman._id} className="border border-[#E6FF94] px-4 py-2 text-gray-700">
-                {row.isDecimal
-                  ? tanaman[row.field].toFixed(2)
-                  : row.isYesNo
-                  ? tanaman[row.field] ? 'Ya' : 'Tidak'
-                  : row.isText
-                  ? capitalizeWords(tanaman[row.field])
-                  : tanaman[row.field]}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-</div>
+            <div className="w-full rounded-lg overflow-hidden">
+              <div className="max-h-64 overflow-y-auto overflow-x-auto">
+                <table className="w-full border-collapse">
+                  <thead className="bg-[#E6FF94] sticky top-0 z-10">
+                    <tr>
+                      <th className="border border-[#E6FF94] px-2 py-2 text-left text-gray-600"></th>
+                      {item.daftar_tanaman &&
+                        item.daftar_tanaman.length > 0 &&
+                        item.daftar_tanaman.map((tanaman) => (
+                          <th
+                            key={tanaman._id}
+                            className="border border-[#E6FF94] px-4 py-2 text-left text-gray-600"
+                          >
+                            {capitalizeWords(tanaman.nama_tanaman)}
+                          </th>
+                        ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { label: "Frekuensi tanam*", field: "frekuensi_tanam" },
+                      {
+                        label: "Rata-rata luas tanam (m²)",
+                        field: "rata2_luas_tanam",
+                        isDecimal: true,
+                      },
+                      { label: "Frekuensi panen*", field: "frekuensi_panen" },
+                      {
+                        label: "Rata-rata luas panen (m²)",
+                        field: "rata2_luas_panen",
+                        isDecimal: true,
+                      },
+                      {
+                        label: "Penyebab luas panen kurang dari luas tanam",
+                        field: "penyebab_luas_panen_kurang_dari_luas_tanam",
+                        isText: true,
+                      },
+                      {
+                        label: "Rata-rata volume produksi (kg)",
+                        field: "rata2_volume_produksi",
+                      },
+                      {
+                        label: "Rata-rata nilai produksi (Rp)",
+                        field: "rata2_nilai_produksi",
+                      },
+                      {
+                        label: "Jenis Pupuk",
+                        field: "jenis_pupuk",
+                        isText: true,
+                      },
+                      {
+                        label: "Mendapat penyuluhan?",
+                        field: "is_penyuluhan",
+                        isYesNo: true,
+                      },
+                      {
+                        label: "Pemanfaatan produk",
+                        field: "pemanfaatan_produk",
+                        isText: true,
+                      },
+                    ].map((row, index) => (
+                      <tr
+                        key={index}
+                        className="hover:bg-[#e6ff945e] transition duration-200"
+                      >
+                        <td className="border border-[#E6FF94] px-2 py-2 text-gray-700">
+                          {row.label}
+                        </td>
+                        {item.daftar_tanaman.map((tanaman) => (
+                          <td
+                            key={tanaman._id}
+                            className="border border-[#E6FF94] px-4 py-2 text-gray-700"
+                          >
+                            {row.isDecimal
+                              ? tanaman[row.field].toFixed(2)
+                              : row.isYesNo
+                              ? tanaman[row.field]
+                                ? "Ya"
+                                : "Tidak"
+                              : row.isText
+                              ? capitalizeWords(tanaman[row.field])
+                              : tanaman[row.field]}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-
-        <p className="text-xs italic mt-2">*periode Januari-September 2024</p>
-      </div>
-      </Popup>
-
-
+            <p className="text-xs italic mt-2">
+              *periode Januari-September 2024
+            </p>
+          </div>
+        </Popup>
       </Marker>
     ),
     []
@@ -467,10 +514,10 @@ export default function MapSection() {
 
   CustomMarker.displayName = "CustomMarker";
 
-  const Colors = ['#FED976','#d4ac2b']; // Two colors: base color and a lighter tint
+  const Colors = ["#FED976", "#d4ac2b"]; // Two colors: base color and a lighter tint
   const LegendMenu = () => {
     const [isExpanded, setIsExpanded] = useState(false);
-  
+
     const toggleExpand2 = () => {
       setIsExpanded(!isExpanded);
     };
@@ -488,15 +535,15 @@ export default function MapSection() {
           {/* Ikon untuk tombol */}
           <span className="material-icons">legend_toggle</span>
         </button>
-  
+
         {/* Menu yang akan diperluas ketika tombol diklik */}
         {isExpanded && (
           <div
             className="absolute right-0 bottom-full mb-3 p-4 w-[20vh] bg-white rounded-md shadow-md text-gray-800"
             style={{
-            backgroundColor: "rgba(255, 255, 255, 0.8)", // Semi-transparent background
-            backdropFilter: "blur(12px)", // Blur effect
-          }}
+              backgroundColor: "rgba(255, 255, 255, 0.8)", // Semi-transparent background
+              backdropFilter: "blur(12px)", // Blur effect
+            }}
           >
             <div className="mb-1 text-sm font-semibold text-right">
               Jumlah Usaha
@@ -525,7 +572,7 @@ export default function MapSection() {
     <div className="relative w-full h-[89vh] font-sfProDisplay">
       <div className="absolute top-0 left-0 z-0 w-full h-full">
         <MapContainer
-          center={[-7.4612266,112.658755]} // lokasi desa simoanginangin
+          center={[-7.4612266, 112.658755]} // lokasi desa simoanginangin
           zoom={16}
           scrollWheelZoom={true}
           className="w-full h-full"
@@ -578,9 +625,9 @@ export default function MapSection() {
                         ">RT ${
                           geoJsonData.features[0].properties.rt || "No label"
                         }/RW ${
-                          geoJsonData.features[0].properties.rw || "No label"
-                        }</div>`,
-                      })}
+                        geoJsonData.features[0].properties.rw || "No label"
+                      }</div>`,
+                    })}
                   />
                 )}
               </>
@@ -665,7 +712,9 @@ export default function MapSection() {
               </div>
             </div>
 
-            <label className="block mt-4 text-sm font-medium">Nama Sayuran Semusim</label>
+            <label className="block mt-4 text-sm font-medium">
+              Nama Sayuran Semusim
+            </label>
             <select
               id="jenis"
               name="jenis"
@@ -680,7 +729,9 @@ export default function MapSection() {
               ))}
             </select>
 
-            <label className="block mt-4 text-sm font-medium">Jenis Pupuk</label>
+            <label className="block mt-4 text-sm font-medium">
+              Jenis Pupuk
+            </label>
             <select
               id="tUsaha"
               name="tUsaha"
@@ -695,7 +746,9 @@ export default function MapSection() {
               ))}
             </select>
 
-            <label className="block mt-4 text-sm font-medium">Pemanfaatan Hasil Produksi</label>
+            <label className="block mt-4 text-sm font-medium">
+              Pemanfaatan Hasil Produksi
+            </label>
             <select
               id="tUsaha"
               name="tUsaha"
@@ -712,7 +765,6 @@ export default function MapSection() {
           </div>
         </Transition>
 
-
         <Transition
           show={isVisualizationOpen}
           enter="transition ease-out duration-300"
@@ -724,124 +776,162 @@ export default function MapSection() {
           className="absolute top-16 left-[10%] z-10 w-64 max-h-[77vh] p-4 bg-[#eaffdb] rounded-md shadow-md text-white overflow-y-auto"
         >
           <div className="text-center">
-          {filteredData?.features?.[0] ? (
-            <>
-              {selectedRT !== "desa" ? (
-                <>
-                  <div className="mb-4">
-                    <p className="bg-[#b4fa82] text-[#065f46] rounded-full p-1 text-sm font-medium">
-                      <span className="mr-1 text-sm material-icons  text-[#065f46]">location_on</span>
-                      RT {filteredData.features[0].properties.rt} RW {filteredData.features[0].properties.rw} <br></br>{filteredData.features[0].properties.dusun}
-                    </p>
-                  </div>
-
-                  <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left">
-                  <div className="text-4xl font-bold text-[#6b8e23]">
-                    <CountUp start={0} end={filteredData.features[0].properties.total_usaha_sayuran} duration={3} />
-                  </div>
-                  <p className="text-xm text-[#6b8e23]">Pengusaha <br></br>Sayuran Semusim</p>
-                </div>
-
-                <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left space-y-4">
-                  {/* Unit Usaha Kangkung */}
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-[#FED976] text-[#8F722E] font-bold w-10 text-center px-3 py-1 rounded-lg">
-                      <CountUp
-                        start={0}
-                        end={filteredData.features[0].properties.total_tanaman_kangkung}
-                        duration={3}
-                      />
+            {filteredData?.features?.[0] ? (
+              <>
+                {selectedRT !== "desa" ? (
+                  <>
+                    <div className="mb-4">
+                      <p className="bg-[#b4fa82] text-[#065f46] rounded-full p-1 text-sm font-medium">
+                        <span className="mr-1 text-sm material-icons  text-[#065f46]">
+                          location_on
+                        </span>
+                        RT {filteredData.features[0].properties.rt} RW{" "}
+                        {filteredData.features[0].properties.rw} <br></br>
+                        {filteredData.features[0].properties.dusun}
+                      </p>
                     </div>
-                    <p className="text-sm text-[#8F722E]">Unit Usaha Kangkung</p>
-                  </div>
 
-                  {/* Unit Usaha Bayam */}
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-[#e0ff8c] text-[#728B3C] font-bold w-10 text-center px-3 py-1 rounded-lg">
-                      <CountUp
-                        start={0}
-                        end={filteredData.features[0].properties.total_tanaman_bayam}
-                        duration={3}
-                      />
+                    <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left">
+                      <div className="text-4xl font-bold text-[#6b8e23]">
+                        <CountUp
+                          start={0}
+                          end={
+                            filteredData.features[0].properties
+                              .total_usaha_sayuran
+                          }
+                          duration={3}
+                        />
+                      </div>
+                      <p className="text-xm text-[#6b8e23]">
+                        Pengusaha <br></br>Sayuran Semusim
+                      </p>
                     </div>
-                    <p className="text-sm text-[#728B3C]">Unit Usaha Bayam</p>
-                  </div>
 
-                  {/* Unit Usaha Sawi */}
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-[#a2e48f] text-[#587644] font-bold w-10 text-center px-3 py-1 rounded-lg">
-                      <CountUp
-                        start={0}
-                        end={filteredData.features[0].properties.total_tanaman_sawi}
-                        duration={3}
-                      />
+                    <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left space-y-4">
+                      {/* Unit Usaha Kangkung */}
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-[#FED976] text-[#8F722E] font-bold w-10 text-center px-3 py-1 rounded-lg">
+                          <CountUp
+                            start={0}
+                            end={
+                              filteredData.features[0].properties
+                                .total_tanaman_kangkung
+                            }
+                            duration={3}
+                          />
+                        </div>
+                        <p className="text-sm text-[#8F722E]">
+                          Unit Usaha Kangkung
+                        </p>
+                      </div>
+
+                      {/* Unit Usaha Bayam */}
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-[#e0ff8c] text-[#728B3C] font-bold w-10 text-center px-3 py-1 rounded-lg">
+                          <CountUp
+                            start={0}
+                            end={
+                              filteredData.features[0].properties
+                                .total_tanaman_bayam
+                            }
+                            duration={3}
+                          />
+                        </div>
+                        <p className="text-sm text-[#728B3C]">
+                          Unit Usaha Bayam
+                        </p>
+                      </div>
+
+                      {/* Unit Usaha Sawi */}
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-[#a2e48f] text-[#587644] font-bold w-10 text-center px-3 py-1 rounded-lg">
+                          <CountUp
+                            start={0}
+                            end={
+                              filteredData.features[0].properties
+                                .total_tanaman_sawi
+                            }
+                            duration={3}
+                          />
+                        </div>
+                        <p className="text-sm text-[#587644]">
+                          Unit Usaha Sawi
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-sm text-[#587644]">Unit Usaha Sawi</p>
-                  </div>
-                </div>
-
-                </>
-              ) : (
-                <>
-                <div className="mb-4">
-                  <p className="bg-[#b4fa82] text-[#065f46] rounded-full p-1 text-sm font-medium">
-                    <span className="mr-1 text-[#065f46] text-sm material-icons">location_on</span>
-                    Desa Grogol
-                  </p>
-                </div>
-
-                <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left">
-                  <div className="text-4xl font-bold text-[#6b8e23]">
-                    <CountUp start={0} end={dataAgregat.total_usaha_sayuran} duration={3} />
-                  </div>
-                  <p className="text-xm text-[#6b8e23]">Pengusaha <br></br>Sayuran Semusim</p>
-                </div>
-
-                <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left space-y-4">
-                  {/* Unit Usaha Kangkung */}
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-[#FED976] text-[#8F722E] font-bold w-10 text-center px-3 py-1 rounded-lg">
-                      <CountUp
-                        start={0}
-                        end={dataAgregat.total_tanaman_kangkung}
-                        duration={3}
-                      />
+                  </>
+                ) : (
+                  <>
+                    <div className="mb-4">
+                      <p className="bg-[#b4fa82] text-[#065f46] rounded-full p-1 text-sm font-medium">
+                        <span className="mr-1 text-[#065f46] text-sm material-icons">
+                          location_on
+                        </span>
+                        Desa Grogol
+                      </p>
                     </div>
-                    <p className="text-sm text-[#8F722E]">Unit Usaha Kangkung</p>
-                  </div>
 
-                  {/* Unit Usaha Bayam */}
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-[#e0ff8c] text-[#728B3C] font-bold w-10 text-center px-3 py-1 rounded-lg">
-                      <CountUp
-                        start={0}
-                        end={dataAgregat.total_tanaman_bayam}
-                        duration={3}
-                      />
+                    <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left">
+                      <div className="text-4xl font-bold text-[#6b8e23]">
+                        <CountUp
+                          start={0}
+                          end={dataAgregat.total_usaha_sayuran}
+                          duration={3}
+                        />
+                      </div>
+                      <p className="text-xm text-[#6b8e23]">
+                        Pengusaha <br></br>Sayuran Semusim
+                      </p>
                     </div>
-                    <p className="text-sm text-[#728B3C]">Unit Usaha Bayam</p>
-                  </div>
 
-                  {/* Unit Usaha Sawi */}
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-[#a2e48f] text-[#587644] font-bold w-10 text-center px-3 py-1 rounded-lg">
-                      <CountUp
-                        start={0}
-                        end={dataAgregat.total_tanaman_sawi}
-                        duration={3}
-                      />
+                    <div className="bg-[#d3f4a2] p-4 rounded-md mb-4 text-left space-y-4">
+                      {/* Unit Usaha Kangkung */}
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-[#FED976] text-[#8F722E] font-bold w-10 text-center px-3 py-1 rounded-lg">
+                          <CountUp
+                            start={0}
+                            end={dataAgregat.total_tanaman_kangkung}
+                            duration={3}
+                          />
+                        </div>
+                        <p className="text-sm text-[#8F722E]">
+                          Unit Usaha Kangkung
+                        </p>
+                      </div>
+
+                      {/* Unit Usaha Bayam */}
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-[#e0ff8c] text-[#728B3C] font-bold w-10 text-center px-3 py-1 rounded-lg">
+                          <CountUp
+                            start={0}
+                            end={dataAgregat.total_tanaman_bayam}
+                            duration={3}
+                          />
+                        </div>
+                        <p className="text-sm text-[#728B3C]">
+                          Unit Usaha Bayam
+                        </p>
+                      </div>
+
+                      {/* Unit Usaha Sawi */}
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-[#a2e48f] text-[#587644] font-bold w-10 text-center px-3 py-1 rounded-lg">
+                          <CountUp
+                            start={0}
+                            end={dataAgregat.total_tanaman_sawi}
+                            duration={3}
+                          />
+                        </div>
+                        <p className="text-sm text-[#587644]">
+                          Unit Usaha Sawi
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-sm text-[#587644]">Unit Usaha Sawi</p>
-                  </div>
-                </div>
-
-                </>
-              )}
-            </>
-          ) : null}
+                  </>
+                )}
+              </>
+            ) : null}
           </div>
-
-
         </Transition>
         <div
           className="absolute bottom-4 right-4 z-10 w-auto p-2 mr-[8%] bg-white rounded-md shadow-md text-gray-800"
@@ -867,7 +957,7 @@ export default function MapSection() {
               ) : (
                 <div className="flex items-center">
                   <span className="mr-2 text-xl material-icons">
-                  visibility_off
+                    visibility_off
                   </span>{" "}
                   RT/RW
                 </div>
